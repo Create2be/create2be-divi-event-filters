@@ -33,7 +33,6 @@ const pause = () => new Promise(resolve => setTimeout(resolve, 100));
     const ok = Boolean(button) && new Set(texts).size === TOTAL && texts.length === TOTAL && button.style.display === 'none';
     console.log(`${ok ? 'ok  ' : 'FAIL'} page ${path}, links ${prefix || '/'}: ${texts.length} of ${TOTAL} items`);
     failed ||= !ok;
-    window.close();
   }
   process.exit(failed ? 1 : 0);
 })();
