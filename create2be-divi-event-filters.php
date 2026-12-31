@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Create2be – Divi Event Filters
  * Description: Indexe les dates ACF pour les sélecteurs de mois et d’année de Divi. Réglages dans Outils.
- * Version: 1.3.1
+ * Version: 1.3.2
  * Author: Create2be
  * Author URI: https://create2.be
  * Requires PHP: 8.0
@@ -17,7 +17,7 @@ const FEATURES = ['reset'=>'Revenir en page 1 à la réinitialisation des filtre
 add_action('wp_enqueue_scripts',static function(){
     $flags=get_option('c2b_event_display',[]);
     if (!$flags || isset($_GET['et_fb'])) return;
-    wp_enqueue_script('c2b-events',plugins_url('events.js',__FILE__),[],'1.3.1',true);
+    wp_enqueue_script('c2b-events',plugins_url('events.js',__FILE__),[],'1.3.2',true);
     wp_add_inline_script('c2b-events','window.c2bDisplay='.wp_json_encode($flags).';','before');
 });
 const JOB = 'c2b_events_rebuild';

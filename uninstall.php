@@ -4,6 +4,11 @@
  */
 defined('WP_UNINSTALL_PLUGIN') || exit;
 
+// Une autre copie de l'extension utilise les mêmes données : ne rien effacer.
+foreach (glob(WP_PLUGIN_DIR . '/*/create2be-divi-event-filters.php') ?: [] as $c2b_copy) {
+    if (realpath(dirname($c2b_copy)) !== realpath(__DIR__)) return;
+}
+
 $c2b_cleanup = static function () {
     wp_clear_scheduled_hook('c2b_events_rebuild');
     foreach (['c2b_event_filters_v1','c2b_event_display','c2b_events_progress','c2b_event_last'] as $option) {

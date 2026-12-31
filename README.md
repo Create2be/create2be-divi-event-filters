@@ -1,12 +1,14 @@
 # Create2be – Divi Event Filters
 
+**[⬇ Download the plugin (ZIP)](https://github.com/Create2be/create2be-divi-event-filters/releases/latest/download/create2be-divi-event-filters.zip)** — do not use the green **Code** button, which does not provide an installable version.
+
 Lets visitors filter events by month and year in Divi, based on an ACF date field.
 
-**Version** 1.3.1 · **PHP** 8.0 or later · **Divi** 5 · **Advanced Custom Fields**
+**Version** 1.3.2 · **PHP** 8.0 or later · **Divi** 5 · **Advanced Custom Fields**
 
 ## Installation
 
-1. [Download the latest version](https://github.com/Create2be/create2be-divi-event-filters/releases/latest/download/create2be-divi-event-filters.zip) (ZIP).
+1. Download the ZIP with the link above.
 2. In WordPress, go to **Plugins → Add Plugin → Upload Plugin**.
 3. Select the ZIP, install it, then activate the plugin.
 
@@ -62,12 +64,13 @@ For the load-more button, keep numeric pagination with a next link and use only 
 ## Deactivation and removal
 
 - **Deactivating** the plugin stops indexing but keeps its settings and the fields it created.
-- **Deleting** the plugin removes its settings and the four `c2b_event_*` fields from all content, on every site of a multisite network. ACF source dates are kept.
+- **Deleting** the plugin removes its settings and the four `c2b_event_*` fields from all content, on every site of a multisite network. ACF source dates are kept. If another copy of the plugin is installed, its data is kept too.
 
 Before deleting the plugin, remove the Divi filters that use these fields from your pages. To update, upload the new ZIP over the previous version without deleting the plugin. If you reinstall it after deletion, you will need to configure it again; the fields will then be recalculated.
 
 ## Changelog
 
+- **1.3.2**: deleting a duplicate copy of the plugin no longer removes the data used by the other copy.
 - **1.3.1**: the "Show more events" button now works on sites with a language directory in the URL (Polylang).
 - **1.3.0**: settings and created fields are removed on uninstall.
 - **1.2.1**: previous version, without cleanup on uninstall.

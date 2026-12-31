@@ -80,6 +80,13 @@ jobs:
       - name: Compatibility tests
         run: cd "$SITE" && wp eval-file "$GITHUB_WORKSPACE/tests/compat.php"
 
+      - name: Duplicate copy removal
+        run: |
+          cd "$SITE"
+          cp -r wp-content/plugins/create2be-divi-event-filters wp-content/plugins/create2be-divi-event-filters-main
+          wp plugin uninstall create2be-divi-event-filters-main
+          wp eval-file "$GITHUB_WORKSPACE/tests/duplicate.php"
+
       - name: Plugin removal
         run: |
           cd "$SITE"
