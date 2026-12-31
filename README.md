@@ -4,7 +4,7 @@
 
 Lets visitors filter events by month and year in Divi, based on an ACF date field.
 
-**Version** 1.3.2 · **PHP** 8.0 or later · **Divi** 5 · **Advanced Custom Fields**
+**Version** 1.4.0 · **PHP** 8.0 or later · **Divi** 5 · **Advanced Custom Fields**
 
 ## Installation
 
@@ -14,7 +14,13 @@ Lets visitors filter events by month and year in Divi, based on an ACF date fiel
 
 Do not use GitHub's **Code → Download ZIP** button: the folder it contains has a different name, and WordPress would install it as a separate plugin.
 
-To update, upload the new ZIP over the previous version. WordPress does not announce new versions: use **Watch → Custom → Releases** on GitHub to be notified.
+## Updates
+
+From version 1.4.0, new versions appear in **Dashboard → Updates** like any other plugin, and in tools that rely on WordPress update data, such as MainWP. The plugin must be active.
+
+To go from an earlier version to 1.4.0, upload the new ZIP over the previous version. With MainWP, use **Install Plugins → Upload .zip file** and select **Overwrite existing version**.
+
+The site reads a small file attached to the latest GitHub release, when WordPress checks for updates. The plugin sends neither the site address nor any other information about the site; as with any request, GitHub sees the server's IP address. A new version can take up to 12 hours to appear: use **Check again** on the Updates page to see it sooner.
 
 ## Background
 
@@ -66,10 +72,11 @@ For the load-more button, keep numeric pagination with a next link and use only 
 - **Deactivating** the plugin stops indexing but keeps its settings and the fields it created.
 - **Deleting** the plugin removes its settings and the four `c2b_event_*` fields from all content, on every site of a multisite network. ACF source dates are kept. If another copy of the plugin is installed, its data is kept too.
 
-Before deleting the plugin, remove the Divi filters that use these fields from your pages. To update, upload the new ZIP over the previous version without deleting the plugin. If you reinstall it after deletion, you will need to configure it again; the fields will then be recalculated.
+Before deleting the plugin, remove the Divi filters that use these fields from your pages. Never delete the plugin to update it: updates keep the settings and the fields. If you reinstall it after deletion, you will need to configure it again; the fields will then be recalculated.
 
 ## Changelog
 
+- **1.4.0**: new versions are offered in WordPress and MainWP.
 - **1.3.2**: deleting a duplicate copy of the plugin no longer removes the data used by the other copy.
 - **1.3.1**: the "Show more events" button now works on sites with a language directory in the URL (Polylang).
 - **1.3.0**: settings and created fields are removed on uninstall.
@@ -80,6 +87,14 @@ Before deleting the plugin, remove the Divi filters that use these fields from y
 [GitHub Actions](https://github.com/Create2be/create2be-divi-event-filters/actions) tests the plugin every week, and on every code change, with the current versions of WordPress and Advanced Custom Fields, as well as with the upcoming version of WordPress. Divi is a commercial product and is not part of these tests: try the plugin on a staging site first, and again after every major Divi update.
 
 The settings page is currently in French only.
+
+## Publishing a new version
+
+1. Change `Version` in `create2be-divi-event-filters.php`, and `Tested up to`, `Requires at least` or `Requires PHP` if needed. Update this README.
+2. Push to `main` and wait for the tests to pass.
+3. Publish a GitHub release whose tag is the bare version number. Do not mark it as a pre-release.
+
+The release workflow then attaches the ZIP and `update.json`, which announces the version to the sites. Every site with the plugin will be offered this version: test it on a staging site first. If a release is faulty, publish a corrected version with a higher number.
 
 ## License
 
